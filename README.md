@@ -2,16 +2,16 @@
 
 A client-side **SmartWaste** waste management web application designed for citizens and municipal administrators to report waste issues, schedule pickups, track complaint lifecycles, publish awareness broadcasts, and monitor hotspots — all running statically in the browser with **no backend** and **no build step**.
 
-**Live Site:** Not deployed *(GitHub Pages is not enabled on this repository)*
+### [🌐 Visit Live Site](https://ariomen9670-create.github.io/waste-management-/)
 
-![Live Site: Not Deployed](https://img.shields.io/badge/LIVE%20SITE-NOT%20DEPLOYED-64748b?style=for-the-badge&logo=githubpages&logoColor=white)
+[![Live Demo](https://img.shields.io/badge/LIVE%20DEMO-VISIT%20SITE-2ea44f?style=for-the-badge&logo=githubpages&logoColor=white)](https://ariomen9670-create.github.io/waste-management-/)
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![No Build Step](https://img.shields.io/badge/Build-None%20(Static)-475569?style=flat-square)
 
-> **Note:** All application files currently live inside the [`uiiu/`](./uiiu) subdirectory (there is no root `index.html`, and GitHub Pages is not enabled on this repository). See [`uiiu/README.md`](./uiiu/README.md) for the original quick-start note.
+> **Note:** Application files live inside the [`uiiu/`](./uiiu) subdirectory and are deployed directly to the root GitHub Pages URL via `.github/workflows/pages.yml`. See [`uiiu/README.md`](./uiiu/README.md) for the original quick-start note.
 
 ## Table of Contents
 
@@ -82,6 +82,9 @@ This repository holds the most feature-complete SmartWaste iteration across the 
 
 ```text
 waste-management-/
+├── .github/
+│   └── workflows/
+│       └── pages.yml          # GitHub Actions workflow deploying uiiu/ to GitHub Pages
 ├── README.md                  # Repository documentation (root)
 └── uiiu/
     ├── index.html             # Single-page markup for landing, auth, Citizen & Admin views
@@ -101,7 +104,12 @@ cd waste-management-
 
 ## How to Run the Project
 
-### Option 1: Local HTTP Server (Recommended)
+### Online (GitHub Pages)
+
+Visit the live deployment:
+**[https://ariomen9670-create.github.io/waste-management-/](https://ariomen9670-create.github.io/waste-management-/)**
+
+### Local HTTP Server (Recommended)
 
 Serving over HTTP ensures browser APIs (such as Geolocation) behave predictably:
 
@@ -111,7 +119,7 @@ python3 -m http.server 8000 --directory uiiu
 
 Then open `http://localhost:8000` in your browser.
 
-### Option 2: Direct File Open
+### Direct File Open
 
 You can also open `uiiu/index.html` directly in a modern browser, though Geolocation permissions and some browser storage behaviors work best over `http://localhost`.
 
@@ -130,11 +138,9 @@ Please note the following verified technical characteristics before using or ext
 - **Approximate Map Geocoding:** On the Admin hotspots map, GPS coordinates (`lat, lng`) plot accurately and three seeded Kanpur demo labels (`Sector 12 Market`, `Ring Road`, `College Avenue`) have preset coordinates. Any other manual text address is placed using a deterministic hash offset around `[26.4499, 80.3319]`.
 - **CSV Backup Behavior:** The "Export Excel Backup" button downloads a UTF-8 `.csv` file (`SmartWaste_Database_YYYY-MM-DD.csv`). Fields other than `location` are written without CSV quoting, so avoid commas in custom names if exporting for Excel.
 - **Partial HTML Escaping & Reset:** Most dynamic fields use the `esc()` helper, though `currentUser.name` in a few places and complaint `id`/`type` rely on controlled inputs. `Reset System Data` removes `sw_system_init_final`, `sw_pickups`, `sw_feedbacks`, `sw_notifs`, and `sw_announcements` and reloads (seeded complaints re-initialize on reload).
-- **No Root Deployment Entry:** Since files reside in `uiiu/` rather than the repository root, GitHub Pages is not currently configured for this repo.
 
 ## Future Improvements
 
-- Move application files to the repository root (or configure a GitHub Pages workflow) if deploying publicly.
 - Replace `localStorage` / `sessionStorage` with a real backend, database, and proper server-side authentication (e.g., Firebase, Supabase, or Node.js/PostgreSQL API).
 - Integrate a genuine image classification model for severity detection and persistent object storage for uploaded photos.
 - Add real geocoding for manual text locations on the hotspot map.
