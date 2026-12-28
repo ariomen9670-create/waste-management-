@@ -1,11 +1,15 @@
 # SmartWaste — Cross-Tab Waste Management Platform
 
+A client-side **SmartWaste** waste management web application designed for citizens and municipal administrators to report waste issues, schedule pickups, track complaint lifecycles, publish awareness broadcasts, and monitor hotspots — all running statically in the browser with **no backend** and **no build step**.
+
+**Live Site:** Not deployed *(GitHub Pages is not enabled on this repository)*
+
+![Live Site: Not Deployed](https://img.shields.io/badge/LIVE%20SITE-NOT%20DEPLOYED-64748b?style=for-the-badge&logo=githubpages&logoColor=white)
+
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![No Build Step](https://img.shields.io/badge/Build-None%20(Static)-475569?style=flat-square)
-
-A client-side **SmartWaste** waste management web application designed for citizens and municipal administrators to report waste issues, schedule pickups, track complaint lifecycles, publish awareness broadcasts, and monitor hotspots — all running statically in the browser with **no backend** and **no build step**.
 
 > **Note:** All application files currently live inside the [`uiiu/`](./uiiu) subdirectory (there is no root `index.html`, and GitHub Pages is not enabled on this repository). See [`uiiu/README.md`](./uiiu/README.md) for the original quick-start note.
 
